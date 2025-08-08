@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MCS Tool</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: rgb(0,133,230);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .container {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            width: 90%;
+            max-width: 350px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        textarea {
+            width: 100%;
+            height: 80px;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            resize: none;
+            box-sizing: border-box;
+        }
+        .btn {
+            padding: 10px;
+            margin: 5px 0;
+            border: none;
+            border-radius: 6px;
+            width: 100%;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .btn-convert {
+            background-color: red;
+            color: white;
+        }
+        .btn-copy {
+            background-color: green;
+            color: white;
+        }
+        .btn-paste {
+            background-color: orange;
+            color: white;
+        }
+        .btn-clear {
+            background-color: gray;
+            color: white;
+        }
+        .note {
+            font-size: 12px;
+            color: red;
+            margin-top: 10px;
+        }
+        .mode-selector {
+            margin-bottom: 10px;
+            text-align: left;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <form id="convertForm" method="POST" action="{{ url_for('tool') }}">
+            <div class="mode-selector">
+                <label><input type="radio" name="mode" value="encode" {% if mode == 'encode' or not mode %}checked{% endif %}> Message → Code</label><br>
+                <label><input type="radio" name="mode" value="decode" {% if mode == 'decode' %}checked{% endif %}> Code → Message</label>
+            </div>
+            <textarea name="input_text" id="inputText" placeholder="Enter your message or code here..." required>{{ input_text if input_text else '' }}</textarea>
+            <button type="submit" class="btn btn-convert">Convert</button>
+        </form>
+
+        <textarea id="outputText" readonly placeholder="Your converted text will appear here...">{{ output if output else '' }}</textarea>
+        
+        <button class="btn btn-copy" onclick="copyOutput()">Copy</button>
+        <button class="btn btn-paste" onclick="pasteInput()">Paste</button>
+        <button class="btn btn-clear" onclick="clearFields()">Clear</button>
+
+        <div class="note">
+            ⚠️ Do not use real numbers in messages. Write them in words (e.g., "five million").
+        </div>
+    </div>
+
+    <script>
+        function copyOutput() {
+            const output = document.getElementById("outputText");
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(output.value).then(() => {
+                    alert("Copied to clipboard!");
+                }, () => {
+                    alert("Failed to copy!");
+                });
+            } else {
+                output.select();
+                try {
+                    document.execCommand("copy");
+                    alert("Copied to clipboard!");
+                } catch {
+                    alert("Failed to copy!");
+                }
+            }
+        }
+
+        async function pasteInput() {
+            try {
+                const text = await navigator.clipboard.readText();
+                document.getElementById("inputText").value = text;
+            } catch (err) {
+                alert("Failed to paste. Please allow clipboard access.");
+            }
+        }
+
+        function clearFields() {
+            document.getElementById("inputText").value = '';
+            document.getElementById("outputText").value = '';
+        }
+    </script>
+</body>
+</html>

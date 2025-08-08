@@ -1,0 +1,233 @@
+/* ===== Global Styles ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html, body {
+    height: 100%;
+    overflow-y: auto;
+}
+
+/* ===== Welcome Page ===== */
+body.welcome-page {
+    background-color: rgb(0, 133, 230);
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.welcome-container {
+    max-width: 480px;
+    margin: 50px auto;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 20px 25px;
+    border-radius: 10px;
+    text-align: left;
+    font-size: 15px;
+    line-height: 1.5;
+    box-sizing: border-box;
+}
+
+.welcome-logo {
+    display: block;
+    margin: 0 auto 15px auto;
+    width: 120px;
+    height: auto;
+}
+
+.logo-subtitle {
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 15px;
+    font-weight: 300;
+    color: white;
+}
+
+.welcome-container h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.welcome-container h2 {
+    margin-top: 25px;
+    margin-bottom: 12px;
+}
+
+.welcome-container ol {
+    padding-left: 20px;
+}
+
+.welcome-container a {
+    color: #ffdd57;
+    text-decoration: underline;
+}
+
+/* Login button on welcome page */
+.welcome-login-btn-container {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.btn-login {
+    display: inline-block;
+    background-color: red;
+    color: white;
+    padding: 12px 30px;
+    font-size: 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-login:hover {
+    background-color: darkred;
+}
+
+/* ===== Login Page ===== */
+body.login-page {
+    background-color: rgb(0, 133, 230);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.logo-section {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.login-logo {
+    max-width: 120px;
+    height: auto;
+}
+
+.login-subtitle {
+    color: white;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.login-container {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 300px;
+    text-align: center;
+}
+
+.login-container h2 {
+    margin-bottom: 15px;
+}
+
+.login-container input {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.login-container button {
+    width: 100%;
+    padding: 10px;
+    background-color: red;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.login-container button:hover {
+    background-color: darkred;
+}
+
+/* ===== Tool Page ===== */
+body.tool-page {
+    background-color: rgb(0, 133, 230);
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.tool-container {
+    max-width: 500px;
+    width: 100%;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+}
+
+.tool-container textarea {
+    width: 100%;
+    height: 120px;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    resize: none;
+    font-size: 14px;
+}
+
+.tool-container button {
+    padding: 10px;
+    margin: 5px 0;
+    width: 100%;
+    background-color: red;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.tool-container button:hover {
+    background-color: darkred;
+}
+
+.tool-container .note {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #333;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+    .welcome-container {
+        width: 90%;
+        padding: 15px 20px;
+    }
+
+    .welcome-logo {
+        width: 90px;
+        margin-bottom: 12px;
+    }
+
+    .welcome-container p,
+    .welcome-container ol {
+        font-size: 14px;
+    }
+
+    .login-container {
+        width: 90%;
+        padding: 15px;
+    }
+
+    .tool-container {
+        width: 90%;
+        padding: 15px;
+    }
+}

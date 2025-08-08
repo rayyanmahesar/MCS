@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Welcome - MCS</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body class="welcome-page">
+  <div class="welcome-container">
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="MCS Logo" class="welcome-logo" />
+    <p class="logo-subtitle">Message Code System</p>
+
+    <h1>Welcome to MCS</h1>
+
+    <p><strong>Note:</strong> This tool is only for private and invited people, not for public use.</p>
+
+    <h2>How to access</h2>
+    <ol>
+      <li>Send an email to <a href="mailto:mcs.getaccess@gmail.com">mcs.getaccess@gmail.com</a></li>
+      <li>Within 24 hours, we will contact you and ask some questions by email.</li>
+      <li>If chosen, you will receive payment instructions via crypto wallet.</li>
+      <li>After paying $25 in BTC, inform us for payment confirmation.</li>
+      <li>Once confirmed, we will provide you with a world's safest username and password.</li>
+    </ol>
+
+    <div class="welcome-login-btn-container">
+      <a href="{{ url_for('login') }}" class="btn-login">Login</a>
+    </div>
+  </div>
+</body>
+</html>
